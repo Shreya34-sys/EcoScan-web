@@ -1,0 +1,9 @@
+{
+  "name": "EcoScan – From Waste to Best ♻️",
+  "description": "A smart sustainability platform where users scan waste items using AI to receive disposal guidance, track environmental impact, and improve eco-habits.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": []
+}

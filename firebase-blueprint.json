@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User sustainability profile and stats",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "email": { "type": "string" },
+        "ecoScore": { "type": "number" },
+        "totalItemsScanned": { "type": "integer" },
+        "co2Saved": { "type": "number" },
+        "waterSaved": { "type": "number" },
+        "badges": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "location": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "ecoScore"]
+    },
+    "Scan": {
+      "title": "Waste Scan",
+      "description": "A record of an AI-powered waste scan",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "wasteType": { "type": "string" },
+        "recyclability": { "type": "string", "enum": ["Recyclable", "Organic", "E-Waste", "Hazardous", "Trash"] },
+        "disposalSteps": { "type": "string" },
+        "environmentalImpact": { "type": "string" },
+        "confidenceScore": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "wasteType", "recyclability", "timestamp"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A message in the AI chat history",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/users/{userId}/scans/{scanId}": {
+      "schema": "Scan",
+      "description": "User scan history"
+    },
+    "/users/{userId}/chatHistory/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "User chat records"
+    }
+  }
+}

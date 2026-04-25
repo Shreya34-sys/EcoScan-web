@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Public connection check
+    match /system/connection {
+      allow get: if true;
+    }
+
+    // User profiles & Leaderboard
+    match /users/{userId} {
+      allow get: if isSignedIn();
+      allow list: if true; 
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId);
+
+      // Scans history
+      match /scans/{scanId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Chat history
+      match /chatHistory/{messageId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+  }
+}
